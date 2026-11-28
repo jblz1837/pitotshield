@@ -21,7 +21,7 @@ export function PitotShieldsHome() {
           </svg>
           <div className="absolute inset-0 bg-gradient-to-r from-[#071a2a]/70 via-transparent to-[#071a2a]/20" />
         </div>
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-9 px-5 py-12 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-10 lg:py-16 xl:gap-14">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-9 px-5 py-12 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-7 lg:px-10 lg:py-16 xl:gap-10">
           <div className="mx-auto w-full min-w-0 max-w-[620px] lg:mx-0">
             <h1 className="text-[clamp(2.15rem,4.2vw,3.7rem)] font-black leading-[1.1] tracking-tight">Stop Covered Pitot Events <span className="text-amber-300">(COPEs).</span></h1>
             <h2 className="mt-4 text-[clamp(1.3rem,2.25vw,1.85rem)] font-extrabold leading-tight tracking-tight text-red-400">PitotShield V2™ SmartCovers™</h2>
@@ -29,19 +29,31 @@ export function PitotShieldsHome() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3"><a className="rounded-lg bg-amber-300 px-5 py-3.5 text-center text-sm font-bold sm:px-6 sm:py-4 sm:text-base text-slate-900 shadow-lg shadow-amber-400/15 transition hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200" href="#contact">Request a Live Demo</a><a className="rounded-lg border border-white/50 bg-white/10 px-5 py-3.5 text-center text-sm font-bold sm:px-6 sm:py-4 sm:text-base backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#demo">Watch Auto-Release Demo</a></div>
             <p className="mt-6 max-w-[58ch] text-xs leading-5 text-slate-300">Always follow approved aircraft procedures and remove covers before operation. Auto-release is an additional safeguard, not a substitute for required removal checks.</p>
           </div>
-          <figure className="mx-auto w-full min-w-0 max-w-[262px] sm:max-w-[300px] lg:max-w-[323px] xl:max-w-[342px]">
-            <div className="overflow-hidden rounded-2xl border border-white/20 bg-[#0c293f] shadow-[0_18px_55px_rgba(0,0,0,.28)] ring-1 ring-white/10">
-              <img
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/img_1438-scaled.jpg`}
-                alt="Two white PitotShield V2 SmartCovers installed on aircraft pitot probes with orange REMOVE BEFORE FLIGHT streamers"
-                width={1536}
-                height={2048}
-                fetchPriority="high"
-                className="mx-auto block h-auto max-h-[309px] w-full object-contain sm:max-h-[347px] lg:max-h-[390px]"
-              />
+          <div className="mx-auto w-full min-w-0 max-w-[660px]">
+            <div className="grid grid-cols-1 gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)_minmax(0,0.4fr)] lg:items-stretch">
+              <div className="order-2 grid grid-cols-2 gap-2.5 sm:gap-3 lg:order-1 lg:grid-cols-1 lg:grid-rows-2" aria-label="Business aircraft PitotShield installations">
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/dlgax-scaled.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/img_4987-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on a Phenom business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+              </div>
+              <figure className="order-1 mx-auto w-full max-w-[345px] min-w-0 lg:order-2 lg:max-w-none">
+                <div className="overflow-hidden rounded-xl border border-white/30 bg-[#0c293f] shadow-[0_18px_45px_rgba(0,0,0,.24)]">
+                  <img
+                    src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/img_1438-scaled.jpg`}
+                    alt="PitotShield V2™ SmartCovers™ installed on aircraft pitot probes with orange REMOVE BEFORE FLIGHT streamers"
+                    width={1536}
+                    height={2048}
+                    fetchPriority="high"
+                    className="mx-auto block h-auto max-h-[315px] w-full object-contain sm:max-h-[355px] lg:max-h-[390px]"
+                  />
+                </div>
+                <figcaption className="mt-2 text-center text-xs leading-5 text-slate-300">PitotShield V2™ SmartCovers™ installed on aircraft pitot probes</figcaption>
+              </figure>
+              <div className="order-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1 lg:grid-rows-2" aria-label="Commercial and turboprop aircraft PitotShield installations">
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/77tbul-large-on-pc12-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on Pilatus PC-12 aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/737-avelo-3.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a commercial jet aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+              </div>
             </div>
-            <figcaption className="mt-2 text-center text-xs leading-5 text-slate-300">PitotShield V2™ SmartCovers™ installed on aircraft pitot probes</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
       <section id="how" className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-10 lg:py-20">
