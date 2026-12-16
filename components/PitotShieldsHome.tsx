@@ -21,7 +21,7 @@ export function PitotShieldsHome() {
           </svg>
           <div className="absolute inset-0 bg-gradient-to-r from-[#071a2a]/70 via-transparent to-[#071a2a]/20" />
         </div>
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-9 px-5 py-12 sm:gap-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-7 lg:px-10 lg:py-16 xl:gap-10">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-9 px-5 py-12 sm:gap-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-7 lg:px-10 lg:py-12 xl:gap-10">
           <div className="mx-auto w-full min-w-0 max-w-[620px] lg:mx-0">
             <h1 className="text-[clamp(2.15rem,4.2vw,3.7rem)] font-black leading-[1.1] tracking-tight">Stop Covered Pitot Events <span className="text-amber-300">(COPEs).</span></h1>
             <h2 className="mt-4 text-[clamp(1.3rem,2.25vw,1.85rem)] font-extrabold leading-tight tracking-tight text-red-400">PitotShield V2™ SmartCovers™</h2>
@@ -32,11 +32,11 @@ export function PitotShieldsHome() {
           <div className="mx-auto w-full min-w-0 max-w-[660px]">
             <div className="grid grid-cols-1 gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)_minmax(0,0.4fr)] lg:items-stretch">
               <div className="order-2 grid grid-cols-2 gap-2.5 sm:gap-3 lg:order-1 lg:grid-cols-1 lg:grid-rows-2" aria-label="Business aircraft PitotShield installations">
-                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/dlgax-scaled.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
-                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/img_4987-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on a Phenom business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/dlgax-scaled.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/img_4987-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on a Phenom business aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
               </div>
               <figure className="order-1 mx-auto w-full max-w-[345px] min-w-0 lg:order-2 lg:max-w-none">
-                <div className="overflow-hidden rounded-xl border border-white/30 bg-[#0c293f] shadow-[0_18px_45px_rgba(0,0,0,.24)]">
+                <div className="overflow-hidden rounded-xl border border-white/30 bg-[#0c293f]">
                   <img
                     src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/img_1438-scaled.jpg`}
                     alt="PitotShield V2™ SmartCovers™ installed on aircraft pitot probes with orange REMOVE BEFORE FLIGHT streamers"
@@ -49,11 +49,27 @@ export function PitotShieldsHome() {
                 <figcaption className="mt-2 text-center text-xs leading-5 text-slate-300">PitotShield V2™ SmartCovers™ installed on aircraft pitot probes</figcaption>
               </figure>
               <div className="order-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1 lg:grid-rows-2" aria-label="Commercial and turboprop aircraft PitotShield installations">
-                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/77tbul-large-on-pc12-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on Pilatus PC-12 aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
-                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/737-avelo-3.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a commercial jet aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/77tbul-large-on-pc12-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on Pilatus PC-12 aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/737-avelo-3.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a commercial jet aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="product-gallery" aria-labelledby="product-gallery-title" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 id="product-gallery-title" className="text-2xl font-black tracking-tight text-amber-300 sm:text-3xl">PitotShield V2™ SmartCovers™ — Product Overview</h2>
+          <p className="mt-3 text-base leading-7 text-slate-200">Explore the covers, high-visibility warning streamers, and equipment shown for ground and maintenance use.</p>
+        </div>
+        <div className="mt-7 grid items-start gap-7 md:grid-cols-2 lg:gap-10">
+          <figure className="min-w-0">
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/red-pitotshield-covers.webp`} alt="Three red PitotShield V2™ SmartCovers™ with orange and red warning streamers and a retaining bridle" width={1525} height={1031} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-lg bg-white object-contain" />
+            <figcaption className="mt-3 text-center"><h3 className="text-lg font-bold text-amber-300">Cover configurations</h3><p className="mt-1 text-sm leading-6 text-slate-200">Red covers with high-visibility warning streamers.</p></figcaption>
+          </figure>
+          <figure className="min-w-0">
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/red-pitotshield-kit.webp`} alt="Four red PitotShield V2™ SmartCovers™ with orange REMOVE BEFORE FLIGHT streamers, handling tool, safety pouch and instruction manual" width={1448} height={1086} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-lg bg-white object-contain" />
+            <figcaption className="mt-3 text-center"><h3 className="text-lg font-bold text-amber-300">Covers and accessories</h3><p className="mt-1 text-sm leading-6 text-slate-200">Cover, handling and warning equipment shown together.</p></figcaption>
+          </figure>
         </div>
       </section>
       <section id="how" className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-10 lg:py-20">
