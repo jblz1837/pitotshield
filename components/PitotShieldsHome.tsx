@@ -53,25 +53,16 @@ export function PitotShieldsHome() {
                 <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/737-avelo-3.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a commercial jet aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-      <section id="product-photos" aria-labelledby="product-photos-heading" className="border-t border-white/15 bg-[#081f34] px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-7 text-center">
-            <p className="text-sm font-black uppercase tracking-[.15em] text-amber-300">Product photography</p>
-            <h2 id="product-photos-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">PitotShield V2™ SmartCovers™ — Red Covers &amp; Equipment</h2>
-            <p className="mx-auto mt-3 max-w-3xl text-sm leading-6 text-slate-200 sm:text-base">A closer look at red pitot covers, remove-before-flight streamers and associated equipment.</p>
-          </div>
-          <div className="grid items-stretch gap-5 md:grid-cols-2 lg:gap-7">
-            <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/20 bg-white">
-              <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-covers.jpg.webp" width={1525} height={1031} alt="Three red PitotShield V2 SmartCovers shown with red and orange remove-before-flight streamers against a white background" loading="lazy" decoding="async" className="block h-auto w-full flex-1 object-contain" />
-              <figcaption className="bg-[#0d2d48] px-4 py-3 text-center text-sm font-semibold text-white">Red PitotShield V2™ SmartCovers™</figcaption>
-            </figure>
-            <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/20 bg-white">
-              <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-kit.webp" width={1448} height={1086} alt="Red PitotShield V2 SmartCovers with orange REMOVE BEFORE FLIGHT streamers, safety bag, long tool and instruction manual" loading="lazy" decoding="async" className="block h-auto w-full flex-1 object-contain" />
-              <figcaption className="bg-[#0d2d48] px-4 py-3 text-center text-sm font-semibold text-white">Covers, Streamers &amp; Equipment</figcaption>
-            </figure>
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3" aria-label="Red PitotShield V2 SmartCovers product photography">
+              <figure className="min-w-0 overflow-hidden rounded-xl border border-white/25 bg-white">
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-covers.jpg.webp" alt="Three red PitotShield V2™ SmartCovers™ with original orange and red remove-before-flight streamers" width={1525} height={1031} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-contain" />
+                <figcaption className="bg-[#0c293f] px-3 py-2 text-center text-xs font-semibold text-white">Red PitotShield V2™ SmartCovers™</figcaption>
+              </figure>
+              <figure className="min-w-0 overflow-hidden rounded-xl border border-white/25 bg-white">
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-kit.webp" alt="Original product photo showing red PitotShield V2™ SmartCovers™, remove-before-flight streamers, equipment and instruction manual" width={1448} height={1086} loading="lazy" decoding="async" className="block aspect-[3/2] w-full object-contain" />
+                <figcaption className="bg-[#0c293f] px-3 py-2 text-center text-xs font-semibold text-white">Covers, Streamers &amp; Equipment</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
