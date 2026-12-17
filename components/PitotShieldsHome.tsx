@@ -48,9 +48,10 @@ export function PitotShieldsHome() {
                 </div>
                 <figcaption className="mt-2 text-center text-xs leading-5 text-slate-300">PitotShield V2™ SmartCovers™ installed on aircraft pitot probes</figcaption>
               </figure>
-              <div className="order-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1 lg:grid-rows-2" aria-label="Commercial and turboprop aircraft PitotShield installations">
+              <div className="order-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1 lg:grid-rows-3" aria-label="Commercial and turboprop aircraft PitotShield installations">
                 <img src="https://www.degroffaviation.com/wp-content/uploads/2024/02/77tbul-large-on-pc12-scaled.jpg" alt="PitotShield V2™ SmartCovers™ installed on Pilatus PC-12 aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
                 <img src="https://www.degroffaviation.com/wp-content/uploads/2023/02/737-avelo-3.jpeg" alt="PitotShield V2™ SmartCovers™ installed on a commercial jet aircraft" loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-center shadow-lg sm:h-36 lg:h-full lg:max-h-[195px] lg:min-h-0" />
+                <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/avelo-maintenance-photo-clean.png" alt="Edited illustrative photograph of a ground crew member working beside an Avelo aircraft from blue stairs" width={1024} height={1536} loading="lazy" decoding="async" className="h-28 w-full rounded-xl border border-white/25 object-cover object-[center_65%] shadow-lg sm:h-36 lg:h-full lg:max-h-[125px] lg:min-h-0" />
               </div>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3" aria-label="Red PitotShield V2 SmartCovers product photography">
