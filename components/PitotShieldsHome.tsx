@@ -56,6 +56,25 @@ export function PitotShieldsHome() {
           </div>
         </div>
       </section>
+      <section id="product-photos" aria-labelledby="product-photos-heading" className="border-t border-white/15 bg-[#081f34] px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-7 text-center">
+            <p className="text-sm font-black uppercase tracking-[.15em] text-amber-300">Product photography</p>
+            <h2 id="product-photos-heading" className="mt-2 text-2xl font-black text-white sm:text-3xl">PitotShield V2™ SmartCovers™ — Red Covers &amp; Equipment</h2>
+            <p className="mx-auto mt-3 max-w-3xl text-sm leading-6 text-slate-200 sm:text-base">A closer look at red pitot covers, remove-before-flight streamers and associated equipment.</p>
+          </div>
+          <div className="grid items-stretch gap-5 md:grid-cols-2 lg:gap-7">
+            <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/20 bg-white">
+              <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-covers.jpg.webp" width={1525} height={1031} alt="Three red PitotShield V2 SmartCovers shown with red and orange remove-before-flight streamers against a white background" loading="lazy" decoding="async" className="block h-auto w-full flex-1 object-contain" />
+              <figcaption className="bg-[#0d2d48] px-4 py-3 text-center text-sm font-semibold text-white">Red PitotShield V2™ SmartCovers™</figcaption>
+            </figure>
+            <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/20 bg-white">
+              <img src="https://www.degroffaviation.com/wp-content/uploads/2026/12/pitotshield-red-kit.webp" width={1448} height={1086} alt="Red PitotShield V2 SmartCovers with orange REMOVE BEFORE FLIGHT streamers, safety bag, long tool and instruction manual" loading="lazy" decoding="async" className="block h-auto w-full flex-1 object-contain" />
+              <figcaption className="bg-[#0d2d48] px-4 py-3 text-center text-sm font-semibold text-white">Covers, Streamers &amp; Equipment</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
       <section id="how" className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-10 lg:py-20">
         <p className="text-lg font-black uppercase tracking-[.12em] text-sky-800 sm:text-xl">How it works</p>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">PitotShield V2™ SmartCovers™ are designed to disengage approximately 2–5 minutes after pitot heat activation under specified operating conditions.</p>
