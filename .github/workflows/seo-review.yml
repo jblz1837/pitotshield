@@ -1,10 +1,11 @@
 name: SEO review validation (build only)
 on:
   push:
-    branches: [review/seo-foundation-2026-12-18]
+    branches: [review/seo-foundation-2026-12-18, review/seo-production-route-export-fix]
   workflow_dispatch:
 permissions:
   contents: read
+  pages: read
 jobs:
   seo-review:
     runs-on: ubuntu-latest
@@ -19,6 +20,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npx playwright install --with-deps chromium
+      - name: Configure GitHub Pages (same action as production, no deploy)
+        uses: actions/configure-pages@v5
+        with:
+          static_site_generator: next
       - name: Typecheck
         run: npm run typecheck
       - name: Build production-root static export with mock contact configuration

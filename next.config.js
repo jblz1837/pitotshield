@@ -1,19 +1,19 @@
-import type { NextConfig } from "next";
-
 /**
  * Production custom domain uses root URLs; GitHub Pages preview uses /pitotshield.
- * NEXT_PUBLIC_BASE_PATH must be set at build time for a project Pages URL.
+ * Use a JavaScript config so actions/configure-pages recognizes and preserves
+ * trailingSlash instead of generating an overriding default next.config.js.
  */
-const normalize = (value?: string) => {
+const normalize = (value) => {
   if (!value || value === "/") return undefined;
   return value.startsWith("/") ? value.replace(/\/$/, "") : `/${value.replace(/\/$/, "")}`;
 };
 const basePath = normalize(process.env.NEXT_PUBLIC_BASE_PATH);
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath,
+  basePath: basePath,
   assetPrefix: normalize(process.env.NEXT_PUBLIC_ASSET_PREFIX) ?? basePath,
   images: { unoptimized: true },
 };
-export default nextConfig;
+module.exports = nextConfig;
