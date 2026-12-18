@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy & Website Analytics | DeGroff Aviation Technologies™",
   description: "Information about website visitor analytics and how to manage your preferences on PitotShields.com.",
+  alternates: { canonical: "/privacy/" },
 };
 export default function PrivacyPage() {
   return <main className="min-h-screen bg-[#071d30] px-5 py-16 text-slate-100">
