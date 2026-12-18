@@ -1,0 +1,42 @@
+name: SEO review validation (build only)
+on:
+  push:
+    branches: [review/seo-foundation-2026-12-18]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - name: Install FFmpeg and Chromium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npx playwright install --with-deps chromium
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build production-root static export with mock contact configuration
+        env:
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_ASSET_PREFIX: ""
+          NEXT_PUBLIC_SITE_URL: https://pitotshields.com
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: test-service
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: test-template
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: test-public
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: ""
+        run: npm run build
+      - name: Verify existing video, PDF and branding assets
+        run: npm run test:assets
+      - name: Test SEO metadata and navigation in a local browser
+        run: |
+          python3 -m http.server 4173 --directory out >/tmp/seo-review-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/check-seo-export.mjs
