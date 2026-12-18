@@ -42,6 +42,14 @@ try {
   for (const path of paths) {
     const res = await page.goto(local + path, {waitUntil: "domcontentloaded"});
     assert.equal(res?.status(), 200, path);
+    if (path === "/") {
+      const consent = page.getByRole("dialog", {name: "Website analytics preferences"});
+      await consent.waitFor({state: "visible", timeout: 10000});
+      await consent.getByRole("button", {name: "Decline", exact: true}).click();
+      await consent.waitFor({state: "hidden"});
+      assert.equal(await page.evaluate(() => localStorage.getItem("dat_company_visitor_consent_v1")), "decline");
+      console.log("PASS: declined optional visitor analytics before navigation");
+    }
     const title = await page.title();
     const desc = await page.locator('meta[name="description"]').getAttribute("content");
     assert.ok(title && desc, "Missing metadata: " + path);
