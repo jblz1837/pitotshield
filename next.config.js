@@ -12,7 +12,7 @@ const basePath = normalize(process.env.NEXT_PUBLIC_BASE_PATH);
 const nextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath,
+  basePath: basePath,
   assetPrefix: normalize(process.env.NEXT_PUBLIC_ASSET_PREFIX) ?? basePath,
   images: { unoptimized: true },
 };
