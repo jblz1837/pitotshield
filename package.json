@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test:assets": "node scripts/check-assets.mjs",
     "test:browser": "node scripts/browser-smoke.mjs",
-    "prebuild": "node scripts/generate-video-posters.mjs"
+    "prebuild": "node scripts/generate-video-posters.mjs",
+    "postbuild": "node scripts/check-export-routes.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
