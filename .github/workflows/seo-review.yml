@@ -1,7 +1,7 @@
 name: SEO review validation (build only)
 on:
   push:
-    branches: [review/seo-foundation-2026-12-18, review/seo-production-route-export-fix]
+    branches: [review/validate-demo-request-modal-2026-12-20]
   workflow_dispatch:
 permissions:
   contents: read
