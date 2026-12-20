@@ -73,6 +73,21 @@ try {
   assert.equal(await page.locator("video").count(), 9);
   assert.ok(await page.locator('header img').count(), "Header logo missing");
   assert.ok(await page.locator('header img').first().evaluate(img => img.complete && img.naturalWidth > 0), "Header logo did not load");
+  const demoDialog = page.locator("#demo-request-dialog");
+  const heroButton = page.getByRole("button", {name: "Request a Live Demo", exact: true}).first();
+  assert.equal(await demoDialog.isVisible(), false, "Demo form visible by default");
+  assert.equal(await page.getByRole("textbox", {name: "Your name"}).count(), 0, "Inline demo fields visible");
+  await heroButton.click();
+  await demoDialog.waitFor({state: "visible"});
+  assert.equal(await demoDialog.getByRole("textbox", {name: "Your name"}).count(), 1);
+  assert.ok(await demoDialog.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1;
+  }), "Mobile demo dialog clipped");
+  await page.keyboard.press("Escape");
+  await demoDialog.waitFor({state: "hidden"});
+  assert.ok(await heroButton.evaluate(el => document.activeElement === el), "Focus was not restored after Escape");
+  console.log("PASS: mobile demo hidden initially, popup opens, fits viewport, Escape closes and restores focus");
   await page.getByRole("link", {name: "Read the aircraft pitot cover evaluation guide"}).click();
   await page.waitForURL("**/aircraft-pitot-cover-guide/");
   assert.match(await page.locator("h1").innerText(), /Aircraft pitot tube cover evaluation guide/i);
@@ -81,7 +96,10 @@ try {
   await page.getByRole("link", {name: "Request a live demonstration", exact: true}).click();
   await page.waitForURL("**/#contact");
   assert.equal(await page.locator("#contact").count(), 1);
-  await page.getByRole("textbox", {name: "Your name"}).fill("Review Test");
+  assert.equal(await demoDialog.isVisible(), false);
+  await page.locator("#contact").getByRole("button", {name: "Request a Live Demo", exact: true}).click();
+  await demoDialog.waitFor({state: "visible"});
+  await demoDialog.getByRole("textbox", {name: "Your name"}).fill("Review Test");
   await page.getByRole("textbox", {name: "Work email"}).fill("review@example.com");
   await page.getByRole("textbox", {name: "Company"}).fill("SEO Review Test");
   await page.getByRole("button", {name: "Send Inquiry"}).click();
@@ -91,5 +109,11 @@ try {
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto(local + "/", {waitUntil: "networkidle"});
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2), false);
-  console.log("PASS: desktop homepage width");
+  assert.equal(await demoDialog.isVisible(), false);
+  await heroButton.click();
+  await demoDialog.waitFor({state: "visible"});
+  await demoDialog.getByRole("button", {name: "Close demo request form"}).click();
+  await demoDialog.waitFor({state: "hidden"});
+  assert.ok(await heroButton.evaluate(el => document.activeElement === el), "Focus was not restored after closing");
+  console.log("PASS: desktop homepage width, demo popup opens and closes");
 } finally { await browser.close(); }

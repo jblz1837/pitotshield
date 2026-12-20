@@ -83,3 +83,6 @@ body { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .blueprint-site * { scroll-behavior: auto; }
 }
+
+/* Keep the background still while the native demo dialog is open. */
+body:has(#demo-request-dialog[open]) { overflow: hidden; }
