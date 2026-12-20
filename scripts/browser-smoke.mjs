@@ -36,12 +36,18 @@ try{
  assert.ok(videoSrc?.startsWith("/pitotshield/assets/"),"Video URL missing preview base path");
  const videoResponse=await page.request.get(new URL(videoSrc,base).href);
  assert.equal(videoResponse.status(),200,"Video URL not reachable");
- await page.getByRole("textbox",{name:"Your name"}).fill("Demo Tester");
+ const demoDialog=page.locator("#demo-request-dialog");
+ assert.equal(await demoDialog.isVisible(),false,"Demo form must be hidden on load");
+ await page.getByRole("button",{name:"Request a Live Demo",exact:true}).first().click();
+ await demoDialog.waitFor({state:"visible"});
+ await demoDialog.getByRole("textbox",{name:"Your name"}).fill("Demo Tester");
  await page.getByRole("textbox",{name:"Work email"}).fill("demo@example.com");
  await page.getByRole("textbox",{name:"Company"}).fill("Demo Flight Dept");
  await page.getByRole("button",{name:"Send Inquiry"}).click();
  await page.getByRole("status").getByText("Your inquiry was submitted successfully.").waitFor({timeout:12000});
  assert.equal(intercepted,1,"One mocked EmailJS request expected");
+ await demoDialog.getByRole("button",{name:"Close demo request form"}).click();
+ await demoDialog.waitFor({state:"hidden"});
  await page.waitForFunction(()=>window.dataLayer?.some?.(x=>x?.[0]==="event" && x?.[1]==="generate_lead"),null,{timeout:8000});
  console.log("PASS browser: logo, 9 videos, 5 PDF download links, mocked EmailJS lead and GA4 event");
 }finally{await browser.close()}
